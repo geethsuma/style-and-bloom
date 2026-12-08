@@ -73,8 +73,40 @@ function hero(){
  h.classList.add("hp");h.classList.remove("lt");h.style.removeProperty("--hero-img");
  var t=h.querySelector(".hero-tag");if(t)t.remove();
 }
-function go(){hero();placeholders();if(location.hash==="#gallery")gallery();
+/* Contact details */
+var EMAIL="stylebloomdecor@gmail.com",INSTA="styleandbloomdecor_uk",IG="https://www.instagram.com/"+INSTA+"/";
+function contact(){
+ try{C.email=EMAIL;C.social[0][1]=IG}catch(e){}
+ var fc=q("#fc");if(fc&&!fc.dataset.done){fc.dataset.done=1;
+  var ph="";try{ph=(real(C.phone)||D)?C.phone+"<br>":""}catch(e){}
+  fc.innerHTML=ph+'<a href="mailto:'+EMAIL+'">'+EMAIL+'</a><br><a href="'+IG+'" rel="noopener" target="_blank">Instagram @'+INSTA+'</a>';}
+ if(location.hash==="#enquire"){var n=[].filter.call(document.querySelectorAll("#app .note"),function(x){return /Contact:/.test(x.textContent)})[0];
+  if(n&&!n.dataset.done){n.dataset.done=1;n.innerHTML='<b>Contact:</b> <a href="mailto:'+EMAIL+'">'+EMAIL+'</a> · <a href="'+IG+'" rel="noopener" target="_blank">Instagram @'+INSTA+'</a>'}}
+}
+var IGI='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" style="vertical-align:-3px;margin-right:6px"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>';
+var igc=document.createElement("style");
+igc.textContent=".igband{text-align:center;padding:64px 0}.igband h2{margin:.2em 0 .4em}.igband .btn{display:inline-flex;align-items:center;gap:4px}";
+document.head.appendChild(igc);
+function insta(){
+ var nav=q("#nav");if(nav&&!nav.querySelector(".igl")){var a=document.createElement("a");a.className="igl";a.href=IG;a.target="_blank";a.rel="noopener";a.innerHTML=IGI+"Instagram";a.setAttribute("aria-label","Style & Bloom on Instagram (opens in a new tab)");nav.appendChild(a)}
+ var h=location.hash.slice(1);if(h&&h!=="home")return;
+ if(q("#app .igband"))return;
+ var b=document.createElement("section");b.className="igband";
+ b.innerHTML='<div class="wrap"><span class="lab">Follow along</span><h2>See our latest setups on Instagram</h2><p class="sub">Fresh balloon garlands, backdrops and table styling from recent celebrations.</p><a class="btn" href="'+IG+'" target="_blank" rel="noopener">'+IGI+'@'+INSTA+'</a></div>';
+ var secs=document.querySelectorAll("#app > section"),last=secs[secs.length-1];
+ if(last)last.parentNode.insertBefore(b,last);else q("#app").appendChild(b);
+}
+function go(){contact();insta();hero();placeholders();if(location.hash==="#gallery")gallery();
  document.querySelectorAll("#app .sub").forEach(function(h){if(/portfolio of completed events/.test(h.textContent))h.textContent="A few of our recent setups."})}
+/* Logo: zoom past the black outer band so the gold ring becomes the outer edge.
+   If a little black still shows outside the gold, raise LOGO_ZOOM (e.g. 1.25); if the gold gets cut off, lower it. */
+var LOGO_ZOOM=1.62;
+var lc=document.createElement("style");
+lc.textContent=".lgw{display:inline-flex;border-radius:50%;overflow:hidden;flex:none;box-shadow:0 6px 18px rgba(40,25,10,.16)}"
+ +".lgw img{display:block;transform:scale("+LOGO_ZOOM+");border-radius:50%}footer .lgw{box-shadow:none}";
+document.head.appendChild(lc);
+["#lg","#lg2"].forEach(function(s){var i=q(s);if(!i||i.parentNode.classList.contains("lgw"))return;
+ var w=document.createElement("span");w.className="lgw";i.parentNode.insertBefore(w,i);w.appendChild(i)});
 window.addEventListener("hashchange",go); /* runs after script.js's own router */
 go();
 })();

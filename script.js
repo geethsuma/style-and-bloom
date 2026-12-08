@@ -6,10 +6,10 @@ const LOGO="assets/logo.png";
 const C={
  draft:true,
  heroImg:"assets/hero.jpg", heroTone:"light", /* "light" for pale photos (dark text), "dark" for dark photos (light text) */ /* e.g. "assets/hero.jpg" – wide landscape photo of balloon installation + styled table, 2000px+ */
- phone:"[Add telephone number]", email:"", /* e.g. hello@yourdomain.co.uk */
+ phone:"[Add telephone number]", email:"stylebloomdecor@gmail.com", /* e.g. hello@yourdomain.co.uk */
  whatsapp:"", /* digits only with country code, e.g. 447700900123. Adds a WhatsApp button. */
  replyTime:"", /* e.g. "We reply within 24 hours." Shown under the form. Only add what you can honour. */
- social:[["Instagram",""],["Facebook",""],["TikTok",""]],
+ social: [["Instagram", "https://www.instagram.com/styleandbloomdecor_uk/"], ["Facebook", ""], ["TikTok", ""]],
  formEndpoint:"", /* paste your Formspree / Getform / Netlify form URL. Until set, the form will NOT claim to send anything. */
  popular:"p2", /* package id that gets the "Most popular" badge; "" for none */
  packages:[1,2,3].map(n=>({id:"p"+n,name:"[Package "+n+" name]",desc:"[Short description of this package]",price:"",tables:"",chairs:"",

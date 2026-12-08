@@ -1,7 +1,7 @@
 /* Customer feedback page - standalone. Load AFTER script.js. Needs only #app and #nav from index.html. */
 (function(){
 var ENDPOINT=""; /* paste your Formspree / Getform / Netlify form URL here to receive feedback. Until set, the form will NOT claim to send anything. */
-var EMAIL=""; /* optional: your email address, used as a fallback link when ENDPOINT is empty */
+var EMAIL = "stylebloomdecor@gmail.com"; /* optional: your email address, used as a fallback link when ENDPOINT is empty */
 function q(s){return document.querySelector(s)}
 function page(){
  var ev=["Birthday","Baby shower","Engagement","Anniversary","Wedding","Corporate","Other"].map(function(x){return "<option>"+x+"</option>"}).join("");
