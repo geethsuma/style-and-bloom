@@ -162,3 +162,9 @@ footer a{text-decoration:none}footer a:hover{color:var(--gold-hi)}footer h3{colo
 .rate label{font-size:2.3rem;line-height:1;letter-spacing:0;text-transform:none;color:var(--star-off);cursor:pointer;padding:4px 6px;transition:color .2s}
 .rate input:checked~label,.rate label:hover,.rate label:hover~label{color:var(--gold-hi)}
 .rate input:focus-visible+label{outline:2px solid var(--gold);outline-offset:2px}
+
+/* Table styling packages shown under the Table & Chair Styling service */
+.tpk{border-top:1px solid var(--champ);padding:26px}
+.tpk .lab{margin-bottom:1rem}
+.tpk .pk{border:1px solid var(--champ);background:var(--cream);padding:24px}
+.tpk .pk h3{margin-bottom:.2em}

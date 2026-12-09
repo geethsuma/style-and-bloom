@@ -1,25 +1,34 @@
 # Style & Bloom Decor – Website
 
-Static party-decor website (no build step, no dependencies).
+Static party-decor website (no build step, no dependencies). Serving Reading and surrounding areas.
 
 ## Files
 - `index.html` – page shell (header, footer, lightbox)
 - `styles.css` – all styling
-- `script.js` – **content configuration (top of file)** + page rendering/routing
-- `assets/logo.png` – logo
+- `script.js` – **content configuration (top of file)** + page rendering/routing + privacy policy page
+- `feedback.js` – customer feedback page
+- `photos.js` – maps real photos onto the page, hero image, contact and Instagram links
+- `assets/` – `logo.png`, the event photos listed in `photos.js`, and `hero-day.jpg`
 
 ## Run locally
 Open `index.html` in a browser, or run `python3 -m http.server` and visit http://localhost:8000
 
 ## Deploy (GitHub Pages)
 Repo Settings → Pages → Deploy from branch → `main` / root.
+File names are case-sensitive on GitHub Pages: the logo must be `assets/logo.png`.
 
 ## Editing content
-Edit the `CONTENT CONFIGURATION` block at the top of `script.js`: packages, prices, services, backdrops, extras, FAQs, contact details.
-Anything in [square brackets] is a placeholder; an empty price shows "Price to be confirmed".
+Edit the `CONTENT CONFIGURATION` block at the top of `script.js`: packages, prices, services, backdrops, extras, FAQs, story.
+- `draft:false` hides anything still containing [square brackets]. Set `draft:true` to preview every placeholder.
+- An empty price shows "Price on request".
+- Add a phone number by replacing `phone:"[Add telephone number]"`. Add WhatsApp with `whatsapp:` (digits only, e.g. 447700900123).
+- Testimonials: add real ones to `testimonials:[]`. The section stays hidden while it is empty.
+- "Most popular" badge: set `popular:` to a package id (`"p1"` or `"p2"`) once it is true.
+- Facebook: paste your page address into `FB` near the top of the contact section in `photos.js`.
 
-## Enquiry form
-Set `formEndpoint` in `script.js` to a form service URL (e.g. Formspree). Until set, the form does not claim to send anything.
+## Forms (Web3Forms)
+Both the enquiry and feedback forms send through Web3Forms using `web3formsKey` in `script.js`.
+The key is public by design. In the Web3Forms dashboard, restrict it to your website address where your plan allows, and turn on spam protection. Both forms also include a hidden spam-trap field.
 
 ## Photos
-Gallery, package and backdrop images are placeholders (`ph()` helper in `script.js`). Replace with your real photos in `assets/`.
+Photo files and their descriptions are listed in `photos.js` (`PHOTOS`). Replace or add images in `assets/` and edit that list.

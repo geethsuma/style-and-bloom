@@ -6,7 +6,7 @@ var ENDPOINT=KEY?"https://api.web3forms.com/submit":((typeof C!=="undefined"&&C.
 var EMAIL=(typeof C!=="undefined"&&C.email)||"";
 function q(s){return document.querySelector(s)}
 function page(){
- var ev=["Birthday","Baby shower","Engagement","Anniversary","Wedding","Corporate","Other"].map(function(x){return "<option>"+x+"</option>"}).join("");
+ var ev=["Birthday","Milestone birthday","Surprise party","Baby shower","Engagement","Anniversary","Wedding","Family get-together","Other"].map(function(x){return "<option>"+x+"</option>"}).join("");
  var st=[5,4,3,2,1].map(function(n){return '<input type="radio" name="rating" id="r'+n+'" value="'+n+'" required><label for="r'+n+'" aria-label="'+n+' out of 5 stars" title="'+n+' out of 5">★</label>'}).join("");
  var lb='style="text-transform:none;letter-spacing:0;font-size:.9rem;display:flex;gap:10px"',cb='style="width:22px;min-height:0"';
  return '<div class="pagehead"><div class="wrap"><span class="lab">Feedback</span><h1 style="font-size:clamp(2.2rem,5vw,3.6rem)">Share Your Feedback</h1><p class="sub" style="margin:0 auto">Celebrated with us? We’d love to hear how it went.</p></div></div>'
@@ -17,7 +17,7 @@ function page(){
  +'<div class="f"><fieldset class="rate"><legend>Your rating *</legend>'+st+'</fieldset></div>'
  +'<div class="f full"><label for="fm">Your feedback *</label><textarea id="fm" name="message" rows="5" required></textarea></div>'
  +'<div class="f full"><label '+lb+'><input type="checkbox" name="mayPublish" value="yes" '+cb+'>You may display my comments on this website (first name only).</label></div>'
- +'<div class="f full"><label '+lb+'><input type="checkbox" id="fc2" required '+cb+'>I consent to Style &amp; Bloom Decor storing these details to review my feedback. [Owner: link your privacy policy.] *</label></div>'
+ +'<div class="f full"><label '+lb+'><input type="checkbox" id="fc2" required '+cb+'>I consent to Style &amp; Bloom Decor storing these details to review my feedback. <a href="#privacy" target="_blank" rel="noopener">Privacy policy</a> *</label></div>'
  +'<div class="f full"><button class="btn" id="fb" type="submit">Send Feedback</button></div></form><div id="fmsg" role="status" aria-live="polite" style="padding:22px;border:1px solid var(--gold);background:var(--card);margin-top:20px;display:none"></div></div></section>';
 }
 function send(ev){

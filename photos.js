@@ -15,10 +15,10 @@ var PHOTOS={
  blueTable:["royal-blue-table.jpg","Table with a royal-blue satin runner, matching chair sashes and a candle centrepiece"]
 };
 /* placeholder label -> photo */
-var FOR={"Balloon Arch":"archGarland","Table & Chair Styling":"pinkTable","Centrepieces":"blueTable",
+var FOR={"Neon Signs":"sequin","Sequin Shimmer Wall":"sequin","Round Hoop with Drapes":"hoop","Draped Curtain with Fairy Lights":"curtain","Blush Arch Backdrop":"archGarland","Balloon Arch":"archGarland","Table & Chair Styling":"pinkTable","Centrepieces":"blueTable",
  "Balloon Garland with Round Frame":"hoop","Arch Backdrop with Balloon Garland":"archLogo",
  "Our brand":"detail","About us":"curtain","Event 1":"sequin","Event 2":"archGarland","Event 3":"hoopNight","Event 4":"pinkTable"};
-var PACKAGES=["curtain","archGarland","sequin"]; /* package 1, 2, 3 in order */
+var PACKAGES=["archGarland","sequin","hoop"]; /* Classic, Shimmer & Glow, Signature */
 var GALLERY=[["archGarland","Balloon Garlands","Arch Backdrops","Birthday Parties"],["hoop","Round Frame Installations","Event Styling"],
  ["sequin","Balloon Garlands","Birthday Parties"],["pinkTable","Table Styling","Chair Styling","Centrepieces"],["hoopNight","Round Frame Installations","Event Styling"],
  ["detail","Balloon Garlands"],["curtain","Event Styling","Engagement Celebrations"],["blueTable","Table Styling","Chair Styling","Centrepieces"],
@@ -41,6 +41,7 @@ css+="#app section.hero.hp{background:linear-gradient(90deg,rgb("+HF[1]+") 0%,rg
  +"#app .hero.hp .btn.o{background:transparent!important;border-color:#f6efe4!important;color:#f6efe4!important}"
  +"#app .hero.hp .btn.o:hover{background:#f6efe4!important;color:#14100c!important}"
  +"@media(max-width:900px){#app section.hero.hp{background:linear-gradient(180deg,rgba("+HF[1]+",.35) 0%,rgba("+HF[1]+",.8) 55%,rgb("+HF[1]+") 100%),url("+A+HF[0]+") 72% center/cover no-repeat,rgb("+HF[1]+")!important;min-height:86vh!important;align-items:flex-end;padding:48px 0 40px!important}}";
+css+=".ph.has.nums{background:radial-gradient(circle at 50% 40%,#3a2a1c,#1d1613 72%);align-items:center;justify-content:center}.ph.has.nums b{position:relative;z-index:2;font:italic 500 clamp(2.4rem,8vw,4.2rem) var(--serif);letter-spacing:.16em;color:#f3d28a;text-shadow:0 0 18px rgba(243,210,138,.75),0 0 44px rgba(207,169,95,.5)}";
 var st=document.createElement("style");st.textContent=css;document.head.appendChild(st);
 
 function q(s){return document.querySelector(s)}
@@ -51,6 +52,7 @@ function pkgIndex(label){try{return C.packages.findIndex(function(p){return p.na
 function placeholders(){
  document.querySelectorAll("#app .ph[aria-label^='Photo placeholder: ']").forEach(function(el){
   var l=el.getAttribute("aria-label").slice(19),k=FOR[l];
+  if(l==="Light-up Numbers"){el.classList.add("has","nums");el.setAttribute("aria-label","Light-up numbers 0, 1, 2, 4 and 5");el.innerHTML="<b>0 1 2 4 5</b>";return}
   if(!k){var i=pkgIndex(l);if(i>-1)k=PACKAGES[i]}
   if(k&&PHOTOS[k])fill(el,k)});
 }
@@ -75,13 +77,15 @@ function hero(){
 }
 /* Contact details */
 var EMAIL="stylebloomdecor@gmail.com",INSTA="styleandbloomdecor_uk",IG="https://www.instagram.com/"+INSTA+"/";
+var FB=""; /* paste your Facebook page address here, e.g. https://www.facebook.com/yourpagename */
+var FBL=FB?'<br><a href="'+FB+'" rel="noopener" target="_blank">Facebook: Style and Bloom Decor</a>':"",FBN=FB?' · <a href="'+FB+'" rel="noopener" target="_blank">Facebook</a>':"";
 function contact(){
  try{C.email=EMAIL;C.social[0][1]=IG}catch(e){}
  var fc=q("#fc");if(fc&&!fc.dataset.done){fc.dataset.done=1;
   var ph="";try{ph=(real(C.phone)||D)?C.phone+"<br>":""}catch(e){}
-  fc.innerHTML=ph+'<a href="mailto:'+EMAIL+'">'+EMAIL+'</a><br><a href="'+IG+'" rel="noopener" target="_blank">Instagram @'+INSTA+'</a>';}
+  fc.innerHTML=ph+'<a href="mailto:'+EMAIL+'">'+EMAIL+'</a><br><a href="'+IG+'" rel="noopener" target="_blank">Instagram @'+INSTA+'</a>'+FBL;}
  if(location.hash==="#enquire"){var n=[].filter.call(document.querySelectorAll("#app .note"),function(x){return /Contact:/.test(x.textContent)})[0];
-  if(n&&!n.dataset.done){n.dataset.done=1;n.innerHTML='<b>Contact:</b> <a href="mailto:'+EMAIL+'">'+EMAIL+'</a> · <a href="'+IG+'" rel="noopener" target="_blank">Instagram @'+INSTA+'</a>'}}
+  if(n&&!n.dataset.done){n.dataset.done=1;n.innerHTML='<b>Contact:</b> <a href="mailto:'+EMAIL+'">'+EMAIL+'</a> · <a href="'+IG+'" rel="noopener" target="_blank">Instagram @'+INSTA+'</a>'+FBN}}
 }
 var IGI='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" style="vertical-align:-3px;margin-right:6px"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>';
 var igc=document.createElement("style");
