@@ -168,3 +168,9 @@ footer a{text-decoration:none}footer a:hover{color:var(--gold-hi)}footer h3{colo
 .tpk .lab{margin-bottom:1rem}
 .tpk .pk{border:1px solid var(--champ);background:var(--cream);padding:24px}
 .tpk .pk h3{margin-bottom:.2em}
+
+/* Colour swatches on package cards */
+.sw{display:flex;flex-wrap:wrap;gap:8px 14px;margin:14px 0 6px;align-items:center}
+.swc{display:inline-flex;align-items:center;gap:7px;font-size:.85rem;color:var(--taupe)}
+.swc i{display:inline-block;width:18px;height:18px;border-radius:50%;border:1px solid var(--champ);box-shadow:inset 0 0 0 1px rgba(255,255,255,.35)}
+.sw small{flex-basis:100%;font-size:.75rem;font-style:italic;color:var(--taupe);opacity:.85}
