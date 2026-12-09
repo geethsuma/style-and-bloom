@@ -1,14 +1,16 @@
 /* Customer feedback page - standalone. Load AFTER script.js. Needs only #app and #nav from index.html. */
 (function(){
-var ENDPOINT=""; /* paste your Formspree / Getform / Netlify form URL here to receive feedback. Until set, the form will NOT claim to send anything. */
-var EMAIL = "stylebloomdecor@gmail.com"; /* optional: your email address, used as a fallback link when ENDPOINT is empty */
+/* Reads the Web3Forms key (or fallback endpoint / email) from the config block in script.js */
+var KEY=(typeof C!=="undefined"&&C.web3formsKey)||"";
+var ENDPOINT=KEY?"https://api.web3forms.com/submit":((typeof C!=="undefined"&&C.formEndpoint)||"");
+var EMAIL=(typeof C!=="undefined"&&C.email)||"";
 function q(s){return document.querySelector(s)}
 function page(){
  var ev=["Birthday","Baby shower","Engagement","Anniversary","Wedding","Corporate","Other"].map(function(x){return "<option>"+x+"</option>"}).join("");
  var st=[5,4,3,2,1].map(function(n){return '<input type="radio" name="rating" id="r'+n+'" value="'+n+'" required><label for="r'+n+'" aria-label="'+n+' out of 5 stars" title="'+n+' out of 5">★</label>'}).join("");
  var lb='style="text-transform:none;letter-spacing:0;font-size:.9rem;display:flex;gap:10px"',cb='style="width:22px;min-height:0"';
  return '<div class="pagehead"><div class="wrap"><span class="lab">Feedback</span><h1 style="font-size:clamp(2.2rem,5vw,3.6rem)">Share Your Feedback</h1><p class="sub" style="margin:0 auto">Celebrated with us? We’d love to hear how it went.</p></div></div>'
- +'<section><div class="wrap" style="max-width:860px"><form id="ff" novalidate>'
+ +'<section><div class="wrap" style="max-width:860px"><form id="ff" novalidate><input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">'
  +'<div class="f"><label for="fn">Name *</label><input id="fn" name="name" required autocomplete="name"></div>'
  +'<div class="f"><label for="fe">Email (optional)</label><input id="fe" name="email" type="email" autocomplete="email"></div>'
  +'<div class="f"><label for="ft">Event type</label><select id="ft" name="eventType"><option value="">Select…</option>'+ev+'</select></div>'
@@ -25,7 +27,8 @@ function send(ev){
  if(!ENDPOINT){var body=[];data.forEach(function(v,k){if(typeof v==="string"&&v)body.push(k+": "+v)});
   m.innerHTML="<b>Your feedback has not been sent.</b> This form is not yet connected to a receiving service."+(EMAIL?' You can <a href="mailto:'+EMAIL+'?subject=Customer feedback&body='+encodeURIComponent(body.join("\n"))+'">send it by email instead</a>.':" Please contact us using the details in the footer.");return}
  if(b.disabled)return;b.disabled=true;b.textContent="Sending…";
- fetch(ENDPOINT,{method:"POST",body:data,headers:{Accept:"application/json"}}).then(function(r){if(!r.ok)throw 0;f.style.display="none";m.innerHTML="<h3>Thank you</h3><p>Your feedback has been received. We really appreciate you taking the time.</p>"})
+ if(KEY){data.set("access_key",KEY);data.set("subject","New customer feedback – Style & Bloom Decor");data.set("from_name","Style & Bloom website")}
+ fetch(ENDPOINT,{method:"POST",body:data,headers:{Accept:"application/json"}}).then(function(r){return r.json().catch(function(){return{}}).then(function(j){if(!r.ok||j.success===false)throw 0;f.style.display="none";m.innerHTML="<h3>Thank you</h3><p>Your feedback has been received. We really appreciate you taking the time.</p>"})})
  .catch(function(){b.disabled=false;b.textContent="Send Feedback";m.textContent="Sorry, something went wrong sending your feedback. Please try again or contact us directly."});
 }
 function show(){
