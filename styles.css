@@ -92,7 +92,7 @@ html[data-theme="dark"] .ph{background:linear-gradient(145deg,#2a1f1f,#3a2f22 60
 .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 
 /* Cards */
-.grid{display:grid;gap:26px}.g3{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}.g2{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}.g4{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.grid{display:grid;gap:26px}.g3{grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}.g2{grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}.g4{grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}.grid>*{min-width:0}
 .card{position:relative;background:var(--card);border:1px solid var(--champ);transition:transform .4s,border-color .4s,box-shadow .4s}
 .card:hover{transform:translateY(-5px);border-color:var(--gold-hi);box-shadow:0 22px 48px var(--shadow)}.card .b{padding:26px}
 /* "Most popular" */
@@ -174,3 +174,22 @@ footer a{text-decoration:none}footer a:hover{color:var(--gold-hi)}footer h3{colo
 .swc{display:inline-flex;align-items:center;gap:7px;font-size:.85rem;color:var(--taupe)}
 .swc i{display:inline-block;width:18px;height:18px;border-radius:50%;border:1px solid var(--champ);box-shadow:inset 0 0 0 1px rgba(255,255,255,.35)}
 .sw small{flex-basis:100%;font-size:.75rem;font-style:italic;color:var(--taupe);opacity:.85}
+
+/* Package cards: each row (photo, title, description, colours, price, inclusions, note, upgrades, button)
+   lines up across the cards. Uses CSS subgrid; older browsers fall back to a normal stacked card. */
+.pkgc{display:flex;flex-direction:column}
+.pkgc>.pk-b{margin-top:auto}
+.pkgc>:not(.ph):not(.badge){padding-left:26px;padding-right:26px}
+.pkgc>.pk-t{padding-top:24px;margin:0 0 .3em}
+.pkgc>.pk-d{margin:0;padding-bottom:6px}
+.pkgc>.pk-p{padding-top:6px}
+.pkgc>.pk-b{padding-top:18px;padding-bottom:26px}
+.pkgc>div:empty{padding:0;margin:0}
+@supports (grid-template-rows:subgrid){
+ .pkgc{display:grid;grid-template-rows:subgrid;grid-row:span 9;row-gap:0;align-content:stretch}
+ .pkgc>.ph{grid-row:1}.pkgc>.pk-t{grid-row:2}.pkgc>.pk-d{grid-row:3}.pkgc>.pk-s{grid-row:4}.pkgc>.pk-p{grid-row:5}
+ .pkgc>.pk-i{grid-row:6}.pkgc>.pk-n{grid-row:7}.pkgc>.pk-u{grid-row:8}.pkgc>.pk-b{grid-row:9;margin-top:0;align-self:end}
+}
+
+/* Small screens: no dot separators under the hero heading (they wrapped awkwardly) */
+@media(max-width:600px){.hero-meta li+li:before{display:none}.hero-meta{gap:6px 16px}}

@@ -14,6 +14,7 @@ var PHOTOS={
  pinkTable:["blush-table-styling.jpg","Table with white cloth, pink runner, pink organza chair sashes and a floral centrepiece"],
  classic:["classic-backdrop.jpg","Arch backdrop with Style & Bloom lettering and a pink, peach and rose-gold balloon garland with gold palm leaves and blossoms","blush-arch-garland.jpg"],
  signatureHoop:["signature-hoop.jpg","Gold round hoop with navy drapes, blue and ivory florals, a Let's Celebrate neon sign and a fairy-light curtain","round-hoop-blue-drape.jpg"],
+ pinkHoop:["pink-hoop-drapes.jpg","Gold round hoop with hot-pink and soft-pink draped chiffon, a gold sequin panel and pink and cream florals"],
  blueTable:["royal-blue-table.jpg","Table with a royal-blue satin runner, matching chair sashes and a candle centrepiece"]
 };
 /* placeholder label -> photo */
@@ -21,7 +22,7 @@ var FOR={"Neon Signs":"sequin","Sequin Shimmer Wall":"sequin","Round Hoop with D
  "Balloon Garland with Round Frame":"hoop","Arch Backdrop with Balloon Garland":"archLogo",
  "Our brand":"detail","About us":"curtain","Event 1":"sequin","Event 2":"archGarland","Event 3":"hoopNight","Event 4":"pinkTable"};
 var PACKAGES=["classic","sequin","signatureHoop"]; /* Classic, Shimmer & Glow, Signature */
-var GALLERY=[["archGarland","Balloon Garlands","Arch Backdrops","Birthday Parties"],["hoop","Round Frame Installations","Event Styling"],
+var GALLERY=[["archGarland","Balloon Garlands","Arch Backdrops","Birthday Parties"],["hoop","Round Frame Installations","Event Styling"],["pinkHoop","Round Frame Installations","Event Styling"],
  ["sequin","Balloon Garlands","Birthday Parties"],["pinkTable","Table Styling","Chair Styling","Centrepieces"],["hoopNight","Round Frame Installations","Event Styling"],
  ["detail","Balloon Garlands"],["curtain","Event Styling","Engagement Celebrations"],["blueTable","Table Styling","Chair Styling","Centrepieces"],
  ["archLogo","Arch Backdrops","Balloon Garlands"],["goldBlack","Balloon Arches","Balloon Garlands","Birthday Parties"]];
@@ -45,19 +46,20 @@ css+="#app section.hero.hp{background:linear-gradient(90deg,rgb("+HF[1]+") 0%,rg
  +"@media(max-width:900px){#app section.hero.hp{background:linear-gradient(180deg,rgba("+HF[1]+",.35) 0%,rgba("+HF[1]+",.8) 55%,rgb("+HF[1]+") 100%),url("+A+HF[0]+") 72% center/cover no-repeat,rgb("+HF[1]+")!important;min-height:86vh!important;align-items:flex-end;padding:48px 0 40px!important}}";
 css+=".ph.has.nums{background:radial-gradient(circle at 50% 40%,#3a2a1c,#1d1613 72%);align-items:center;justify-content:center}.ph.has.nums b{position:relative;z-index:2;font:italic 500 clamp(2.4rem,8vw,4.2rem) var(--serif);letter-spacing:.16em;color:#f3d28a;text-shadow:0 0 18px rgba(243,210,138,.75),0 0 44px rgba(207,169,95,.5)}";
 css+=".ph.has img[src*='sequin-shimmer-wall.jpg']{object-position:center 35%}.ph.has img[src*='classic-backdrop.jpg']{object-position:center 33%}.ph.has img[src*='signature-hoop.jpg']{object-position:center 35%}";
+css+=".ph.has.fit{aspect-ratio:3/4;background:#ebe2d3;overflow:hidden}.ph.has.fit:after{content:\"\";position:absolute;inset:-24px;background:var(--bg) center/cover no-repeat;filter:blur(22px) saturate(1.1);opacity:.9;z-index:0}.ph.has.fit img{z-index:1;object-fit:contain}.ph.has.fit:before{z-index:2}";
 var st=document.createElement("style");st.textContent=css;document.head.appendChild(st);
 
 function q(s){return document.querySelector(s)}
 function img(k,lazy){var p=PHOTOS[k];return '<img src="'+A+p[0]+'?v=3" alt="'+p[1].replace(/"/g,"&quot;")+'"'+(p[2]?' data-fb="'+p[2]+'" onerror="var f=(this.dataset.fb||\'\').split(\'|\'),n=f.shift();if(n){this.dataset.fb=f.join(\'|\');this.src=\'assets/\'+n}else{this.onerror=null}"':'')+(lazy?' loading="lazy"':'')+' decoding="async">'}
-function fill(el,k){el.classList.add("has");el.removeAttribute("role");el.removeAttribute("aria-label");el.innerHTML=img(k,true)}
+function fill(el,k,fit){el.classList.add("has");if(fit){el.classList.add("fit");el.style.setProperty("--bg","url(\""+A+PHOTOS[k][0]+"?v=3\")")}el.removeAttribute("role");el.removeAttribute("aria-label");el.innerHTML=img(k,!fit)}
 function pkgIndex(label){try{return C.packages.findIndex(function(p){return p.name===label})}catch(e){return -1}}
 
 function placeholders(){
  document.querySelectorAll("#app .ph[aria-label^='Photo placeholder: ']").forEach(function(el){
   var l=el.getAttribute("aria-label").slice(19),k=FOR[l];
   if(l==="Light-up Numbers"){el.classList.add("has","nums");el.setAttribute("aria-label","3ft LED light-up numbers, all digits from 0 to 9");el.innerHTML="<b>0–9</b>";return}
-  if(!k){var i=pkgIndex(l);if(i>-1)k=PACKAGES[i]}
-  if(k&&PHOTOS[k])fill(el,k)});
+  var fit=false;if(!k){var i=pkgIndex(l);if(i>-1){k=PACKAGES[i];fit=true}}
+  if(k&&PHOTOS[k])fill(el,k,fit)});
 }
 function open(k){var b=q("#lb .ph");b.classList.add("has");b.innerHTML=img(k);q("#lb").classList.add("open");q("#lb button").focus()}
 function gallery(){
