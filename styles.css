@@ -193,3 +193,8 @@ footer a{text-decoration:none}footer a:hover{color:var(--gold-hi)}footer h3{colo
 
 /* Small screens: no dot separators under the hero heading (they wrapped awkwardly) */
 @media(max-width:600px){.hero-meta li+li:before{display:none}.hero-meta{gap:6px 16px}}
+
+/* Testimonial attribution */
+.who{font:400 .9rem var(--sans);font-style:normal;color:var(--taupe);margin-top:14px}
+.who .stars{color:var(--gold);letter-spacing:.12em;margin-right:6px}
+blockquote.card.b{padding:28px 30px}

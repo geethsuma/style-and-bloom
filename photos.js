@@ -18,7 +18,7 @@ var PHOTOS={
  blueTable:["royal-blue-table.jpg","Table with a royal-blue satin runner, matching chair sashes and a candle centrepiece"]
 };
 /* placeholder label -> photo */
-var FOR={"Neon Signs":"sequin","Sequin Shimmer Wall":"sequin","Round Hoop with Drapes":"hoop","Draped Curtain with Fairy Lights":"curtain","Blush Arch Backdrop":"archGarland","Balloon Arch":"archGarland","Table & Chair Styling":"pinkTable","Centrepieces":"blueTable",
+var FOR={"Custom round hoop":"hoop","Custom arch":"classic","Custom sequin wall":"sequin","Custom curtain":"curtain","Neon Signs":"sequin","Sequin Shimmer Wall":"sequin","Round Hoop with Drapes":"hoop","Draped Curtain with Fairy Lights":"curtain","Blush Arch Backdrop":"archGarland","Balloon Arch":"archGarland","Table & Chair Styling":"pinkTable","Centrepieces":"blueTable",
  "Balloon Garland with Round Frame":"hoop","Arch Backdrop with Balloon Garland":"archLogo",
  "Our brand":"detail","About us":"curtain","Event 1":"sequin","Event 2":"archGarland","Event 3":"hoopNight","Event 4":"pinkTable"};
 var PACKAGES=["classic","sequin","signatureHoop"]; /* Classic, Shimmer & Glow, Signature */
