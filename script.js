@@ -22,7 +22,7 @@ const C={
   {id:"p2",name:"Shimmer & Glow",swatches:[["Silver","#c9cbd0"],["Champagne gold","#d4b886"]],desc:"A shimmering sequin wall with balloon garlands, made for photos.",price:175,tables:"",chairs:"",
    incl:["Sequin shimmer wall on a 3m stand, in silver or champagne gold","Balloon garlands in colours chosen to suit your celebration","Delivery included in Reading and surrounding areas"],
    upg:["Neon sign","Light-up numbers"]},
-  {id:"p3",name:"Signature",desc:"Our most styled look, with soft drapes and a balloon garland framing your celebration.",price:125,tables:"",chairs:"",
+  {id:"p3",name:"Signature",desc:"Our most styled look, with soft drapes and floral arrangement framing your celebration.",price:125,tables:"",chairs:"",
    incl:["Round hoop or arch frame with draped fabric in your choice of colours","A balloon garland in colours chosen to suit your celebration","Delivery included in Reading and surrounding areas"],
    upg:["Neon sign","Light-up numbers"]}],
  tablePackages:[
