@@ -92,9 +92,9 @@ function contact(){
  try{C.email=EMAIL;C.social[0][1]=IG}catch(e){}
  var fc=q("#fc");if(fc&&!fc.dataset.done){fc.dataset.done=1;
   var ph="";try{ph=(real(C.phone)||D)?C.phone+"<br>":""}catch(e){}
-  fc.innerHTML=ph+'<a href="mailto:'+EMAIL+'">'+EMAIL+'</a><br><a href="'+IG+'" rel="noopener" target="_blank">Instagram @'+INSTA+'</a>'+FBL;}
+  fc.innerHTML=ph+'<a href="https://wa.me/447341006146" rel="noopener" target="_blank">WhatsApp 07341 006146</a><br><a href="mailto:'+EMAIL+'">'+EMAIL+'</a><br><a href="'+IG+'" rel="noopener" target="_blank">Instagram @'+INSTA+'</a>'+FBL;}
  if(location.hash==="#enquire"){var n=[].filter.call(document.querySelectorAll("#app .note"),function(x){return /Contact:/.test(x.textContent)})[0];
-  if(n&&!n.dataset.done){n.dataset.done=1;n.innerHTML='<b>Contact:</b> <a href="mailto:'+EMAIL+'">'+EMAIL+'</a> · <a href="'+IG+'" rel="noopener" target="_blank">Instagram @'+INSTA+'</a>'+FBN}}
+  if(n&&!n.dataset.done){n.dataset.done=1;n.innerHTML='<b>Contact:</b> <a href="https://wa.me/447341006146" rel="noopener" target="_blank">WhatsApp 07341 006146</a> · <a href="mailto:'+EMAIL+'">'+EMAIL+'</a> · <a href="'+IG+'" rel="noopener" target="_blank">Instagram @'+INSTA+'</a>'+FBN}}
 }
 var IGI='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" style="vertical-align:-3px;margin-right:6px"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>';
 var igc=document.createElement("style");
