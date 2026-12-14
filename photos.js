@@ -15,14 +15,18 @@ var PHOTOS={
  classic:["classic-backdrop.jpg","Arch backdrop with Style & Bloom lettering and a pink, peach and rose-gold balloon garland with gold palm leaves and blossoms","blush-arch-garland.jpg"],
  signatureHoop:["signature-hoop.jpg","Gold round hoop with navy drapes, blue and ivory florals, a Let's Celebrate neon sign and a fairy-light curtain","round-hoop-blue-drape.jpg"],
  pinkHoop:["pink-hoop-drapes.jpg","Gold round hoop with hot-pink and soft-pink draped chiffon, a gold sequin panel and pink and cream florals"],
- blueTable:["royal-blue-table.jpg","Table with a royal-blue satin runner, matching chair sashes and a candle centrepiece"]
+ blueTable:["royal-blue-table.jpg","Table with a royal-blue satin runner, matching chair sashes and a candle centrepiece"],
+ silverShimmer:["silver-black-shimmer.jpg","Silver sequin shimmer wall with a black and silver balloon garland"],
+ blushSage:["blush-sage-birthday.jpg","Blush Happy Birthday arch backdrop with a sage and pink balloon garland"],
+ daisyArch:["daisy-flower-arch-studio.jpg","Daisy flower balloon arch in rose, sage and pink on a gold frame"]
 };
 /* placeholder label -> photo */
 var FOR={"Custom round hoop":"hoop","Custom arch":"classic","Custom sequin wall":"sequin","Custom curtain":"curtain","Neon Signs":"sequin","Sequin Shimmer Wall":"sequin","Round Hoop with Drapes":"hoop","Draped Curtain with Fairy Lights":"curtain","Blush Arch Backdrop":"archGarland","Balloon Arch":"archGarland","Table & Chair Styling":"pinkTable","Centrepieces":"blueTable",
  "Balloon Garland with Round Frame":"hoop","Arch Backdrop with Balloon Garland":"archLogo",
  "Our brand":"detail","About us":"curtain","Event 1":"sequin","Event 2":"archGarland","Event 3":"hoopNight","Event 4":"pinkTable"};
 var PACKAGES=["classic","sequin","signatureHoop"]; /* Classic, Shimmer & Glow, Signature */
-var GALLERY=[["archGarland","Balloon Garlands","Arch Backdrops","Birthday Parties"],["hoop","Round Frame Installations","Event Styling"],["pinkHoop","Round Frame Installations","Event Styling"],
+var GALLERY=[["daisyArch","Balloon Arches","Birthday Parties"],["blushSage","Arch Backdrops","Balloon Garlands","Birthday Parties"],["silverShimmer","Balloon Garlands","Birthday Parties","Event Styling"],
+ ["archGarland","Balloon Garlands","Arch Backdrops","Birthday Parties"],["hoop","Round Frame Installations","Event Styling"],["pinkHoop","Round Frame Installations","Event Styling"],
  ["sequin","Balloon Garlands","Birthday Parties"],["pinkTable","Table Styling","Chair Styling","Centrepieces"],["hoopNight","Round Frame Installations","Event Styling"],
  ["detail","Balloon Garlands"],["curtain","Event Styling","Engagement Celebrations"],["blueTable","Table Styling","Chair Styling","Centrepieces"],
  ["archLogo","Arch Backdrops","Balloon Garlands"],["goldBlack","Balloon Arches","Balloon Garlands","Birthday Parties"]];

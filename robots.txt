@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://www.styleandbloomdecor.co.uk/sitemap.xml
